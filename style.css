@@ -1,0 +1,486 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Renk değişkenlerinin animasyonlu geçiş yapabilmesi için */
+@property --c1 { syntax: "<color>"; inherits: true; initial-value: #56ccf2; }
+@property --c2 { syntax: "<color>"; inherits: true; initial-value: #2f80ed; }
+@property --c3 { syntax: "<color>"; inherits: true; initial-value: #6a9cf0; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #fff;
+  background: linear-gradient(135deg, var(--c1), var(--c2), var(--c3));
+  background-attachment: fixed;
+  transition: --c1 1.2s ease, --c2 1.2s ease, --c3 1.2s ease;
+}
+
+/* Temalar */
+body[data-theme="clear-day"]   { --c1: #56ccf2; --c2: #2f80ed; --c3: #6a9cf0; }
+body[data-theme="clear-night"] { --c1: #141e30; --c2: #243b55; --c3: #3a4f7a; }
+body[data-theme="cloudy"]      { --c1: #5b6b84; --c2: #75849e; --c3: #8d9bb3; }
+body[data-theme="fog"]         { --c1: #6b7a8f; --c2: #8a97a8; --c3: #a6b0bd; }
+body[data-theme="rain"]        { --c1: #3a4a5f; --c2: #4b6279; --c3: #5f7f95; }
+body[data-theme="snow"]        { --c1: #6c8fb8; --c2: #86a6cb; --c3: #9bb7d6; }
+body[data-theme="storm"]       { --c1: #1f1c2c; --c2: #3a3556; --c3: #4b4a6e; }
+
+.app {
+  width: 100%;
+  max-width: 1100px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Arama alanı her ekranda ortada ve dar kalsın */
+.top {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Dashboard: telefonda tek sütun */
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0; /* saatlik listenin yatay kaydırması için gerekli */
+}
+
+/* Geniş ekran: iki sütun */
+@media (min-width: 900px) {
+  .dashboard {
+    grid-template-columns: minmax(320px, 4fr) 7fr;
+  }
+
+  .current {
+    padding: 48px 24px;
+  }
+
+  .temp {
+    font-size: 6.5rem;
+  }
+
+  .icon {
+    font-size: 5rem;
+  }
+
+  .forecast {
+    padding: 24px;
+  }
+
+  .hour {
+    min-width: 72px;
+  }
+}
+
+/* Cam efekti kartları */
+.card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+/* Arama */
+.search {
+  display: flex;
+  gap: 8px;
+  padding: 8px 8px 8px 20px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+}
+
+.search input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: 1rem;
+}
+
+.search input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.search button {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.search button:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* Anlık hava durumu */
+.current {
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.city {
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.date {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.temp-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin: 20px 0 8px;
+}
+
+.icon {
+  font-size: 4rem;
+}
+
+.temp {
+  font-size: 5rem;
+  font-weight: 200;
+  line-height: 1;
+}
+
+.desc {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* Ek bilgiler */
+.details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.detail {
+  padding: 16px 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+.value {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+/* Hata mesajı */
+.error {
+  display: none;
+  padding: 12px 20px;
+  text-align: center;
+  font-size: 0.9rem;
+  background: rgba(255, 90, 90, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.error.visible {
+  display: block;
+}
+
+/* Yüklenirken kartı hafif soluklaştır */
+.app.loading .current,
+.app.loading .details {
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+/* Tahmin kartları */
+.forecast {
+  padding: 20px;
+}
+
+.section-title {
+  margin-bottom: 14px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+/* Saatlik liste (yatay kaydırma) */
+.hourly-list {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.4) transparent;
+}
+
+.hour {
+  flex: 0 0 auto;
+  min-width: 60px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.hour.now {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.hour-time {
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+.hour-icon {
+  font-size: 1.4rem;
+}
+
+.hour-temp {
+  font-weight: 600;
+}
+
+/* Günlük liste */
+.daily-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.day {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.day:last-child {
+  border-bottom: none;
+}
+
+.day-name {
+  text-transform: capitalize;
+}
+
+.day-icon {
+  font-size: 1.4rem;
+}
+
+.day-temps {
+  text-align: right;
+  font-weight: 600;
+}
+
+.day-temps .min {
+  margin-left: 8px;
+  font-weight: 400;
+  opacity: 0.65;
+}
+
+/* Yüklenirken tahmin kartları da soluklaşsın */
+.app.loading .forecast {
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+/* Efekt katmanı (kartların arkasında) */
+.effects {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+}
+
+/* Yağmur */
+.drop {
+  position: absolute;
+  top: -80px;
+  width: 2px;
+  height: 60px;
+  background: linear-gradient(transparent, rgba(255, 255, 255, 0.55));
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(115vh); }
+}
+
+/* Kar */
+.flake {
+  position: absolute;
+  top: -20px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  animation: snow linear infinite;
+}
+
+@keyframes snow {
+  to { transform: translateY(115vh) translateX(40px); }
+}
+
+/* Yıldız */
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  animation: twinkle ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; }
+  50%      { opacity: 0.9; }
+}
+
+/* İkon süzülmesi */
+.icon {
+  display: inline-block;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+/* Kartların sırayla belirmesi */
+.top,
+.col > * {
+  animation: fadeUp 0.6s ease backwards;
+}
+
+.col > *:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+/* Hareketi azaltmak isteyenler için */
+@media (prefers-reduced-motion: reduce) {
+  .drop, .flake, .star, .icon, .top, .col > * {
+    animation: none;
+  }
+}
+/* Son aramalar ve birim anahtarı */
+.meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.chip:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.unit-toggle {
+  margin-left: auto;
+  display: flex;
+  padding: 3px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  cursor: pointer;
+}
+
+.unit-toggle span {
+  padding: 4px 10px;
+  font-size: 0.85rem;
+  border-radius: 999px;
+  opacity: 0.7;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.unit-toggle span.active {
+  background: rgba(255, 255, 255, 0.3);
+  font-weight: 600;
+  opacity: 1;
+}
+
+.search button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.footer {
+  text-align: center;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+.footer a {
+  color: inherit;
+}

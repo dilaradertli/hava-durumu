@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hava Durumu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="effects" id="effects"></div>
+
+  <main class="app">
+
+    <!-- Arama -->
+       <!-- Arama -->
+    <div class="top">
+      <form class="search" id="search-form">
+        <input type="text" id="city-input" placeholder="Şehir ara..." autocomplete="off">
+        <button type="button" id="geo-btn" aria-label="Konumumu kullan" title="Konumumu kullan">📍</button>
+        <button type="submit" aria-label="Ara">🔍</button>
+      </form>
+
+      <div class="meta-row">
+        <div class="chips" id="recent"></div>
+        <button type="button" class="unit-toggle" id="unit-toggle" aria-label="Sıcaklık birimini değiştir"></button>
+      </div>
+
+      <p class="error" id="error"></p>
+    </div>
+
+    < class="dashboard">
+
+      <!-- Sol sütun -->
+      <div class="col">
+        <section class="card current">
+          <p class="city" id="city">İstanbul</p>
+          <p class="date" id="date">Çarşamba, 2 Aralık</p>
+          <div class="temp-row">
+            <span class="icon" id="icon">⛅</span>
+            <span class="temp" id="temp">12°</span>
+          </div>
+          <p class="desc" id="desc">Parçalı bulutlu</p>
+        </section>
+
+        <section class="details">
+          <div class="card detail">
+            <span class="label">Hissedilen</span>
+            <span class="value" id="feels">10°</span>
+          </div>
+          <div class="card detail">
+            <span class="label">Nem</span>
+            <span class="value" id="humidity">%72</span>
+          </div>
+          <div class="card detail">
+            <span class="label">Rüzgar</span>
+            <span class="value" id="wind">14 km/s</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- Sağ sütun -->
+      <div class="col">
+        <section class="card forecast">
+          <h2 class="section-title">Saatlik Tahmin</h2>
+          <div class="hourly-list" id="hourly-list"></div>
+        </section>
+
+        <section class="card forecast">
+          <h2 class="section-title">7 Günlük Tahmin</h2>
+          <ul class="daily-list" id="daily-list"></ul>
+        </section>
+      </div>
+
+        <footer class="footer">
+      Veri: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+    </footer>
+    
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
