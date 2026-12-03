@@ -63,7 +63,6 @@ body[data-theme="storm"]       { --c1: #1f1c2c; --c2: #3a3556; --c3: #4b4a6e; }
 
 
 @media (min-width: 900px) {
-
   .current {
     padding: 48px 24px;
   }
