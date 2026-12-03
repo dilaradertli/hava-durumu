@@ -4,7 +4,6 @@
   box-sizing: border-box;
 }
 
-/* Renk değişkenlerinin animasyonlu geçiş yapabilmesi için */
 @property --c1 { syntax: "<color>"; inherits: true; initial-value: #56ccf2; }
 @property --c2 { syntax: "<color>"; inherits: true; initial-value: #2f80ed; }
 @property --c3 { syntax: "<color>"; inherits: true; initial-value: #6a9cf0; }
@@ -21,7 +20,7 @@ body {
   transition: --c1 1.2s ease, --c2 1.2s ease, --c3 1.2s ease;
 }
 
-/* Temalar */
+
 body[data-theme="clear-day"]   { --c1: #56ccf2; --c2: #2f80ed; --c3: #6a9cf0; }
 body[data-theme="clear-night"] { --c1: #141e30; --c2: #243b55; --c3: #3a4f7a; }
 body[data-theme="cloudy"]      { --c1: #5b6b84; --c2: #75849e; --c3: #8d9bb3; }
@@ -39,7 +38,6 @@ body[data-theme="storm"]       { --c1: #1f1c2c; --c2: #3a3556; --c3: #4b4a6e; }
   gap: 20px;
 }
 
-/* Arama alanı her ekranda ortada ve dar kalsın */
 .top {
   width: 100%;
   max-width: 520px;
@@ -49,7 +47,7 @@ body[data-theme="storm"]       { --c1: #1f1c2c; --c2: #3a3556; --c3: #4b4a6e; }
   gap: 12px;
 }
 
-/* Dashboard: telefonda tek sütun */
+
 .dashboard {
   display: grid;
   grid-template-columns: 1fr;
@@ -61,10 +59,10 @@ body[data-theme="storm"]       { --c1: #1f1c2c; --c2: #3a3556; --c3: #4b4a6e; }
   display: flex;
   flex-direction: column;
   gap: 16px;
-  min-width: 0; /* saatlik listenin yatay kaydırması için gerekli */
+  min-width: 0;
 }
 
-/* Geniş ekran: iki sütun */
+
 @media (min-width: 900px) {
   .dashboard {
     grid-template-columns: minmax(320px, 4fr) 7fr;
@@ -91,7 +89,6 @@ body[data-theme="storm"]       { --c1: #1f1c2c; --c2: #3a3556; --c3: #4b4a6e; }
   }
 }
 
-/* Cam efekti kartları */
 .card {
   background: rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(16px);
@@ -101,7 +98,7 @@ body[data-theme="storm"]       { --c1: #1f1c2c; --c2: #3a3556; --c3: #4b4a6e; }
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
 }
 
-/* Arama */
+
 .search {
   display: flex;
   gap: 8px;
@@ -180,7 +177,7 @@ body[data-theme="storm"]       { --c1: #1f1c2c; --c2: #3a3556; --c3: #4b4a6e; }
   opacity: 0.9;
 }
 
-/* Ek bilgiler */
+
 .details {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -204,7 +201,7 @@ body[data-theme="storm"]       { --c1: #1f1c2c; --c2: #3a3556; --c3: #4b4a6e; }
   font-size: 1.1rem;
   font-weight: 600;
 }
-/* Hata mesajı */
+
 .error {
   display: none;
   padding: 12px 20px;
@@ -221,13 +218,12 @@ body[data-theme="storm"]       { --c1: #1f1c2c; --c2: #3a3556; --c3: #4b4a6e; }
   display: block;
 }
 
-/* Yüklenirken kartı hafif soluklaştır */
 .app.loading .current,
 .app.loading .details {
   opacity: 0.5;
   transition: opacity 0.2s;
 }
-/* Tahmin kartları */
+
 .forecast {
   padding: 20px;
 }
@@ -241,7 +237,6 @@ body[data-theme="storm"]       { --c1: #1f1c2c; --c2: #3a3556; --c3: #4b4a6e; }
   opacity: 0.8;
 }
 
-/* Saatlik liste (yatay kaydırma) */
 .hourly-list {
   display: flex;
   gap: 8px;
@@ -280,7 +275,6 @@ body[data-theme="storm"]       { --c1: #1f1c2c; --c2: #3a3556; --c3: #4b4a6e; }
   font-weight: 600;
 }
 
-/* Günlük liste */
 .daily-list {
   list-style: none;
   display: flex;
@@ -318,12 +312,12 @@ body[data-theme="storm"]       { --c1: #1f1c2c; --c2: #3a3556; --c3: #4b4a6e; }
   opacity: 0.65;
 }
 
-/* Yüklenirken tahmin kartları da soluklaşsın */
+
 .app.loading .forecast {
   opacity: 0.5;
   transition: opacity 0.2s;
 }
-/* Efekt katmanı (kartların arkasında) */
+
 .effects {
   position: fixed;
   inset: 0;
@@ -337,7 +331,6 @@ body[data-theme="storm"]       { --c1: #1f1c2c; --c2: #3a3556; --c3: #4b4a6e; }
   z-index: 1;
 }
 
-/* Yağmur */
 .drop {
   position: absolute;
   top: -80px;
@@ -351,7 +344,7 @@ body[data-theme="storm"]       { --c1: #1f1c2c; --c2: #3a3556; --c3: #4b4a6e; }
   to { transform: translateY(115vh); }
 }
 
-/* Kar */
+
 .flake {
   position: absolute;
   top: -20px;
@@ -364,7 +357,7 @@ body[data-theme="storm"]       { --c1: #1f1c2c; --c2: #3a3556; --c3: #4b4a6e; }
   to { transform: translateY(115vh) translateX(40px); }
 }
 
-/* Yıldız */
+
 .star {
   position: absolute;
   border-radius: 50%;
@@ -377,7 +370,7 @@ body[data-theme="storm"]       { --c1: #1f1c2c; --c2: #3a3556; --c3: #4b4a6e; }
   50%      { opacity: 0.9; }
 }
 
-/* İkon süzülmesi */
+
 .icon {
   display: inline-block;
   animation: float 4s ease-in-out infinite;
@@ -388,7 +381,7 @@ body[data-theme="storm"]       { --c1: #1f1c2c; --c2: #3a3556; --c3: #4b4a6e; }
   50%      { transform: translateY(-8px); }
 }
 
-/* Kartların sırayla belirmesi */
+
 .top,
 .col > * {
   animation: fadeUp 0.6s ease backwards;
@@ -402,13 +395,13 @@ body[data-theme="storm"]       { --c1: #1f1c2c; --c2: #3a3556; --c3: #4b4a6e; }
   from { opacity: 0; transform: translateY(16px); }
 }
 
-/* Hareketi azaltmak isteyenler için */
+
 @media (prefers-reduced-motion: reduce) {
   .drop, .flake, .star, .icon, .top, .col > * {
     animation: none;
   }
 }
-/* Son aramalar ve birim anahtarı */
+
 .meta-row {
   display: flex;
   align-items: center;

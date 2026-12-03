@@ -1,7 +1,6 @@
 const GEO_URL = "https://geocoding-api.open-meteo.com/v1/search";
 const WEATHER_URL = "https://api.open-meteo.com/v1/forecast";
 
-// Hava durumu kodları -> Türkçe açıklama ve emoji
 const WEATHER_CODES = {
   0: { text: "Açık", icon: "☀️", night: "🌙" },
   1: { text: "Çoğunlukla açık", icon: "🌤️", night: "🌙" },
@@ -33,7 +32,7 @@ const WEATHER_CODES = {
   99: { text: "Şiddetli dolulu fırtına", icon: "⛈️", night: "⛈️" },
 };
 
-// Sayfadaki elemanlar
+
 const app = document.querySelector(".app");
 const form = document.getElementById("search-form");
 const input = document.getElementById("city-input");
@@ -53,7 +52,6 @@ const el = {
   wind: document.getElementById("wind"),
 };
 
-// --- API fonksiyonları ---
 
 async function getCoordinates(city) {
   const url = `${GEO_URL}?name=${encodeURIComponent(city)}&count=1&language=tr`;
@@ -96,7 +94,6 @@ async function getWeather(latitude, longitude) {
   return await response.json();
 }
 
-// --- Ekrana basma ---
 
 function formatDate() {
   return new Date().toLocaleDateString("tr-TR", {
@@ -129,7 +126,7 @@ function renderWeather(location, weather) {
  
   applyTheme(weather.weather_code, isDay);
 }
-// Kod + gündüz/gece bilgisinden emoji bul
+
 function getIcon(code, isDay) {
   const info = WEATHER_CODES[code];
   if (!info) return "❓";
@@ -137,7 +134,6 @@ function getIcon(code, isDay) {
 }
 const effectsBox = document.getElementById("effects");
 
-// Hava durumu kodundan tema belirle
 function getTheme(code, isDay) {
   if ([95, 96, 99].includes(code)) return "storm";
   if ([71, 73, 75, 77, 85, 86].includes(code)) return "snow";
@@ -147,7 +143,7 @@ function getTheme(code, isDay) {
   return isDay ? "clear-day" : "clear-night";
 }
 
-// Efekt elemanları üret
+
 function createParticles(count, className, styleFn) {
   const fragment = document.createDocumentFragment();
 
@@ -210,11 +206,10 @@ function applyTheme(code, isDay) {
   renderEffects(theme);
 }
 
-// Saatlik tahmin: şu andan itibaren 24 saat
 function renderHourly(data) {
   const { hourly, current } = data;
 
-  // İçinde bulunduğumuz saatin başlangıcı (örn. "2026-12-02T14:00")
+
   const currentHour = current.time.slice(0, 13) + ":00";
   const startIndex = hourly.time.findIndex((t) => t >= currentHour);
 
@@ -237,7 +232,6 @@ function renderHourly(data) {
   hourlyList.innerHTML = items.join("");
 }
 
-// 7 günlük tahmin
 function renderDaily(daily) {
   const items = daily.time.map((dateStr, i) => {
     const name =
@@ -274,9 +268,7 @@ function clearError() {
 const hourlyList = document.getElementById("hourly-list");
 const dailyList = document.getElementById("daily-list");
 
-// --- Ana akış ---
 
-// --- Kalıcı ayarlar (localStorage) ---
 
 function readStorage(key, fallback) {
   try {
@@ -295,13 +287,12 @@ function writeStorage(key, value) {
   }
 }
 
-// --- Durum ---
 
 let unit = readStorage("unit", "celsius");
 let currentLocation = null;
 const MAX_RECENT = 5;
 
-// --- Birim anahtarı ---
+
 
 function updateUnitButton() {
   unitBtn.innerHTML = `
@@ -320,7 +311,7 @@ unitBtn.addEventListener("click", () => {
   }
 });
 
-// --- Son aramalar ---
+
 
 function getRecent() {
   return readStorage("recentCities", []);
@@ -349,9 +340,6 @@ function renderRecent() {
   });
 }
 
-// --- Veri yükleme ---
-
-// Koordinatı belli bir konumun hava durumunu yükler
 async function loadLocation(location) {
   clearError();
   app.classList.add("loading");
@@ -371,7 +359,7 @@ async function loadLocation(location) {
   }
 }
 
-// Şehir adıyla arar, bulursa yükler ve son aramalara ekler
+
 async function loadCity(city) {
   clearError();
   app.classList.add("loading");
@@ -387,7 +375,7 @@ async function loadCity(city) {
   }
 }
 
-// --- Konumumu kullan ---
+
 
 function useMyLocation() {
   if (!navigator.geolocation) {
@@ -417,7 +405,7 @@ function useMyLocation() {
 
 geoBtn.addEventListener("click", useMyLocation);
 
-// --- Arama formu ---
+
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -432,7 +420,7 @@ form.addEventListener("submit", (event) => {
   input.blur();
 });
 
-// --- Başlangıç ---
+
 
 updateUnitButton();
 renderRecent();
